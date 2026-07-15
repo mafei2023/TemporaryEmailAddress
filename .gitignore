@@ -1,0 +1,36 @@
+# Agent and local workspace files
+AGENTS.md
+.agents/
+.codex/
+
+# Runtime state and logs
+mail_api_settings.json
+*.tmp
+*.log
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
