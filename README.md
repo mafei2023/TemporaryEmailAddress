@@ -6,8 +6,9 @@
 
 - 获取、搜索、随机选择和收藏可用域名
 - 创建自定义前缀或随机前缀的临时邮箱
+- 支持切换到 Emailnator，生成真实风格的临时 Gmail / GoogleMail 地址
 - 手动或定时刷新收件箱并查看邮件正文
-- 支持 HTTP、HTTPS 和 SOCKS5 代理
+- 支持 HTTP、HTTPS 和 SOCKS5 代理（自建 API）
 - 在本地保存收藏域名和自动刷新设置
 - 后台执行网络请求，避免阻塞界面
 
@@ -36,12 +37,31 @@ py -3 mail_api_gui.py
 
 代理地址和自动刷新间隔可直接在应用界面配置。本地偏好会写入 `mail_api_settings.json`。
 
+## Emailnator Gmail 模式
+
+界面右上角可切换到 **Emailnator Gmail**。该模式不走自建 API，而是通过本机真实 Chrome
+（GenericAgent 的 `TMWebDriver` / `tmwd_cdp_bridge`）调用 [emailnator.com](https://www.emailnator.com/)。
+
+使用前请确认：
+
+1. GenericAgent 的 TMWebDriver master 已运行（端口 `18765` / `18766`）
+2. Chrome 已安装 `tmwd_cdp_bridge` 扩展，并至少打开一个普通网页
+3. 浏览器中可正常打开并完成 `www.emailnator.com` 的 Cloudflare 验证
+
+可选环境变量：
+
+```powershell
+$env:GENERICAGENT_ROOT = "D:\Test\GenericAgent"
+$env:EMAILNATOR_URL = "https://www.emailnator.com/"
+```
+
 ## 项目结构
 
 - `mail_api_gui.py`：API 客户端、Tkinter 界面和程序入口
 - `启动临时邮箱.cmd`：Windows 快速启动脚本
 - `PRODUCT.md`：产品定位和界面设计原则
 - `compressed_1783912129721.jpg`：项目图片资源
+- `www.emailnator.com/`：Emailnator 页面离线快照（仅供参考）
 
 ## 开发与检查
 
